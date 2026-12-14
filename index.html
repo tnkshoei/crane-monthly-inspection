@@ -2,10 +2,250 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <title>月次点検（試作）</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>クレーン 月次点検入力</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+      line-height: 1.6;
+      color: #222;
+    }
+    h1 {
+      font-size: 1.4rem;
+      border-bottom: 2px solid #333;
+      padding-bottom: 8px;
+    }
+    h2 {
+      font-size: 1.1rem;
+      background: #f2f4f7;
+      padding: 6px 10px;
+      margin-top: 24px;
+      border-left: 4px solid #333;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    label.title {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    input[type="date"],
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      font-size: 1rem;
+    }
+    .check-item {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .check-label {
+      display: block;
+      margin-bottom: 6px;
+    }
+    .options label {
+      margin-right: 18px;
+      font-size: 0.95rem;
+    }
+    button {
+      margin-top: 24px;
+      width: 100%;
+      padding: 14px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #preview {
+      margin-top: 20px;
+      padding: 12px;
+      background: #fafafa;
+      border: 1px solid #ddd;
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
-  <h1>クレーン月次点検フォーム（試作）</h1>
-  <p>画面表示のテスト中です。</p>
+  <h1>クレーン 月次点検フォーム</h1>
+
+  <form id="inspectionForm">
+    <h2>基本情報</h2>
+
+    <div class="field">
+      <label class="title" for="inspectionDate">点検実施日 *</label>
+      <input type="date" id="inspectionDate" name="inspectionDate" required />
+    </div>
+
+    <div class="field">
+      <label class="title" for="inspector">点検実施者 *</label>
+      <input type="text" id="inspector" name="inspector" placeholder="例：山田 太郎" required />
+    </div>
+
+    <div class="field">
+      <label class="title" for="crane">対象クレーン *</label>
+      <select id="crane" name="crane" required>
+        <option value="">選択してください</option>
+        <option value="クレーン①">クレーン①</option>
+        <option value="クレーン②">クレーン②</option>
+        <option value="クレーン③">クレーン③</option>
+        <option value="クレーン④">クレーン④</option>
+        <option value="クレーン⑤">クレーン⑤</option>
+        <option value="クレーン⑥">クレーン⑥</option>
+        <option value="クレーン⑦">クレーン⑦</option>
+        <option value="クレーン⑧">クレーン⑧</option>
+        <option value="クレーン⑨">クレーン⑨</option>
+        <option value="クレーン⑩">クレーン⑩</option>
+      </select>
+    </div>
+
+    <h2>ワイヤーロープ</h2>
+    <div class="check-item">
+      <span class="check-label">ワイヤロープはシーブ溝から外れていませんか？</span>
+      <div class="options">
+        <label><input type="radio" name="rope_groove" value="異常なし" required /> 異常なし</label>
+        <label><input type="radio" name="rope_groove" value="異常あり" /> 異常あり</label>
+      </div>
+    </div>
+    <div class="check-item">
+      <span class="check-label">ワイヤロープがトロリまたはホイストのフレーム等ほかの構造物に接触していませんか？</span>
+      <div class="options">
+        <label><input type="radio" name="rope_contact" value="異常なし" required /> 異常なし</label>
+        <label><input type="radio" name="rope_contact" value="異常あり" /> 異常あり</label>
+      </div>
+    </div>
+    <div class="check-item">
+      <span class="check-label">巻上げ用ワイヤロープに素線切断・キンク・型崩れなど異常はありませんか？</span>
+      <div class="options">
+        <label><input type="radio" name="rope_damage" value="異常なし" required /> 異常なし</label>
+        <label><input type="radio" name="rope_damage" value="異常あり" /> 異常あり</label>
+      </div>
+    </div>
+
+    <h2>フック</h2>
+    <div class="check-item">
+      <span class="check-label">摩耗や損傷はなく、フックの口の開きは大きくなっていませんか？</span>
+      <div class="options">
+        <label><input type="radio" name="hook_wear" value="異常なし" required /> 異常なし</label>
+        <label><input type="radio" name="hook_wear" value="異常あり" /> 異常あり</label>
+      </div>
+    </div>
+    <div class="check-item">
+      <span class="check-label">外れ止めは損傷しておらず、円滑に動きますか？</span>
+      <div class="options">
+        <label><input type="radio" name="hook_latch" value="異常なし" required /> 異常なし</label>
+        <label><input type="radio" name="hook_latch" value="異常あり" /> 異常あり</label>
+      </div>
+    </div>
+    <div class="check-item">
+      <span class="check-label">フックが円滑に回転する状態ですか？フックナットが緩んでいませんか？</span>
+      <div class="options">
+        <label><input type="radio" name="hook_rotation" value="異常なし" required /> 異常なし</label>
+        <label><input type="radio" name="hook_rotation" value="異常あり" /> 異常あり</label>
+      </div>
+    </div>
+
+    <h2>配線・配電盤・ペンダントスイッチ</h2>
+    <div class="check-item">
+      <span class="check-label">つり下げ用ワイヤロープは正常ですか？</span>
+      <div class="options">
+        <label><input type="radio" name="wire_suspend" value="異常なし" required /> 異常なし</label>
+        <label><input type="radio" name="wire_suspend" value="異常あり" /> 異常あり</label>
+      </div>
+    </div>
+    <div class="check-item">
+      <span class="check-label">スイッチボックスが破損していませんか？</span>
+      <div class="options">
+        <label><input type="radio" name="switch_box" value="異常なし" required /> 異常なし</label>
+        <label><input type="radio" name="switch_box" value="異常あり" /> 異常あり</label>
+      </div>
+    </div>
+    <div class="check-item">
+      <span class="check-label">押しボタンが円滑に動きますか？</span>
+      <div class="options">
+        <label><input type="radio" name="push_button" value="異常なし" required /> 異常なし</label>
+        <label><input type="radio" name="push_button" value="異常あり" /> 異常あり</label>
+      </div>
+    </div>
+
+    <h2>クレーンの作動</h2>
+    <div class="check-item">
+      <span class="check-label">押しボタンの表示の通りに、クレーンが動きますか？</span>
+      <div class="options">
+        <label><input type="radio" name="op_direction" value="異常なし" required /> 異常なし</label>
+        <label><input type="radio" name="op_direction" value="異常あり" /> 異常あり</label>
+      </div>
+    </div>
+    <div class="check-item">
+      <span class="check-label">作動時に、異常音や異常振動はありませんか？</span>
+      <div class="options">
+        <label><input type="radio" name="op_noise" value="異常なし" required /> 異常なし</label>
+        <label><input type="radio" name="op_noise" value="異常あり" /> 異常あり</label>
+      </div>
+    </div>
+    <div class="check-item">
+      <span class="check-label">押しボタンを離すとブレーキが作動して正常に停止しますか？</span>
+      <div class="options">
+        <label><input type="radio" name="op_brake" value="異常なし" required /> 異常なし</label>
+        <label><input type="radio" name="op_brake" value="異常あり" /> 異常あり</label>
+      </div>
+    </div>
+
+    <h2>巻過防止装置</h2>
+    <div class="check-item">
+      <span class="check-label">巻上げを行った際、巻過防止装置は問題なく作動しますか？複数回繰り返しても問題なく作動しますか？</span>
+      <div class="options">
+        <label><input type="radio" name="overwind" value="異常なし" required /> 異常なし</label>
+        <label><input type="radio" name="overwind" value="異常あり" /> 異常あり</label>
+      </div>
+    </div>
+
+    <h2>巻取り装置</h2>
+    <div class="check-item">
+      <span class="check-label">巻上げ用ワイヤロープはドラムに正しく巻き取られていますか？</span>
+      <div class="options">
+        <label><input type="radio" name="drum_winding" value="異常なし" required /> 異常なし</label>
+        <label><input type="radio" name="drum_winding" value="異常あり" /> 異常あり</label>
+      </div>
+    </div>
+    <div class="check-item">
+      <span class="check-label">シーブは正常に回転しますか？</span>
+      <div class="options">
+        <label><input type="radio" name="sheave_rotation" value="異常なし" required /> 異常なし</label>
+        <label><input type="radio" name="sheave_rotation" value="異常あり" /> 異常あり</label>
+      </div>
+    </div>
+
+    <h2>備考・異常内容・処置</h2>
+    <div class="field">
+      <label class="title" for="remarks">備考・異常詳細・対応状況（任意）</label>
+      <textarea id="remarks" name="remarks" rows="4" placeholder="異常があった箇所の詳細や、実施した処置などを記入してください"></textarea>
+    </div>
+
+    <button type="submit">入力内容を確認（テスト表示）</button>
+  </form>
+
+  <div id="preview">ここに送信テスト時の入力内容が表示されます。</div>
+
+  <script>
+    const form = document.getElementById("inspectionForm");
+    const preview = document.getElementById("preview");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const data = new FormData(form);
+      const lines = [];
+      for (const [key, value] of data.entries()) {
+        lines.push(`${key}: ${value}`);
+      }
+      preview.textContent = "【テスト確認】\n" + lines.join("\n");
+    });
+  </script>
 </body>
 </html>
