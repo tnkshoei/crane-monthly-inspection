@@ -233,18 +233,37 @@
 
   <div id="preview">ここに送信テスト時の入力内容が表示されます。</div>
 
-  <script>
+ <script>
+    const GAS_URL = "YOUR_GAS_WEB_APP_URL";
     const form = document.getElementById("inspectionForm");
     const preview = document.getElementById("preview");
+    const submitBtn = form.querySelector("button[type='submit']");
 
-    form.addEventListener("submit", function (e) {
+    form.addEventListener("submit", async function (e) {
       e.preventDefault();
-      const data = new FormData(form);
-      const lines = [];
-      for (const [key, value] of data.entries()) {
-        lines.push(`${key}: ${value}`);
+      submitBtn.disabled = true;
+      submitBtn.textContent = "送信中...";
+
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+
+      try {
+        // GASのWebアプリへ送信（プリフライト回避のため text/plain で送る）
+        await fetch(GAS_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        preview.textContent = "送信が完了しました。スプレッドシートを確認してください。";
+        form.reset();
+      } catch (error) {
+        preview.textContent = "送信エラーが発生しました: " + error.message;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "送信する";
       }
-      preview.textContent = "【テスト確認】\n" + lines.join("\n");
     });
   </script>
 </body>
